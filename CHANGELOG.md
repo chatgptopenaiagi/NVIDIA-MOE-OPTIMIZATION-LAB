@@ -1,6 +1,8 @@
 # Changelog
 
-## After v0.1.0-alpha.1
+## v0.1.0-alpha.2 · 2026-11-26
+
+GGUF discovery now checks that every supported tensor's encoded payload fits in the file. A final partial tensor is rejected during discovery. The benchmark runner now recovers both fresh and reused result paths when a directory name contains the word `passed`. Regression fixtures cover both cases. The consolidation also documents the independently measured cache, batch and long-context effects.
 
 The public dashboard generator now emits LF on Windows so rebuilding the same HTML also preserves a clean Git working tree. CI checks both the rendered content and the checkout state.
 

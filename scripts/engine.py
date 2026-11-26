@@ -336,6 +336,12 @@ def candidates(cfg, model, hw, rt, original):
     ]
 
 
+def trial_result_path(line):
+    # A fresh run prints its directory and status. A reused run prints the file.
+    location = Path(line.strip().removesuffix(" passed"))
+    return location / "result.json" if location.is_dir() else location
+
+
 def measure(cfg, name, args, rt, model, sha, hw, stage, plan):
     env = child_env()
     affect = environment_identity(env)
@@ -409,8 +415,7 @@ def measure(cfg, name, args, rt, model, sha, hw, stage, plan):
         return None
     # Use the exact result returned by the runner; a name is insufficient identity.
     line = p.stdout.strip().splitlines()[-1]
-    location = Path(line.split(" passed")[0].strip())
-    path = location / "result.json" if location.is_dir() else location
+    path = trial_result_path(line)
     r = read(path)
     if r["status"] != "passed" or r["config"]["identity"] != identity:
         raise ValueError("Returned trial identity mismatch")

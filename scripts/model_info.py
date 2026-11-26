@@ -1,7 +1,49 @@
 """Inspect GGUF v2/v3 metadata without reading the model weights."""
 
 from pathlib import Path
+from math import prod
 import struct
+
+# GGML tensor type -> (elements per block, bytes per block). These are on-disk
+# layouts in gguf-py/gguf/constants.py at upstream revision 5a09582d8.
+TENSOR_BLOCKS = {
+    0: (1, 4),  # F32
+    1: (1, 2),  # F16
+    2: (32, 18),  # Q4_0
+    3: (32, 20),  # Q4_1
+    6: (32, 22),  # Q5_0
+    7: (32, 24),  # Q5_1
+    8: (32, 34),  # Q8_0
+    9: (32, 36),  # Q8_1
+    10: (256, 84),  # Q2_K
+    11: (256, 110),  # Q3_K
+    12: (256, 144),  # Q4_K
+    13: (256, 176),  # Q5_K
+    14: (256, 210),  # Q6_K
+    15: (256, 292),  # Q8_K
+    16: (256, 66),  # IQ2_XXS
+    17: (256, 74),  # IQ2_XS
+    18: (256, 98),  # IQ3_XXS
+    19: (256, 50),  # IQ1_S
+    20: (32, 18),  # IQ4_NL
+    21: (256, 110),  # IQ3_S
+    22: (256, 82),  # IQ2_S
+    23: (256, 136),  # IQ4_XS
+    24: (1, 1),  # I8
+    25: (1, 2),  # I16
+    26: (1, 4),  # I32
+    27: (1, 8),  # I64
+    28: (1, 8),  # F64
+    29: (256, 56),  # IQ1_M
+    30: (1, 2),  # BF16
+    34: (256, 54),  # TQ1_0
+    35: (256, 66),  # TQ2_0
+    39: (32, 17),  # MXFP4
+    40: (64, 36),  # NVFP4
+    41: (128, 18),  # Q1_0
+    42: (64, 18),  # Q2_0
+    43: (1, 1),  # F8_E4M3
+}
 
 SCALARS = {
     0: "B",
@@ -113,7 +155,7 @@ def inspect(path):
             else:
                 raise ValueError(f"Unknown GGUF metadata type {typ}")
         # Validate descriptors and data bounds without materializing any tensor.
-        offsets = []
+        end_of_weights = 0
         for _ in range(nt):
             string()
             dims = scalar("I")
@@ -122,13 +164,20 @@ def inspect(path):
             shape = [scalar("Q") for _ in range(dims)]
             if not all(shape):
                 raise ValueError("Zero-sized tensor")
-            scalar("I")
-            offsets.append(scalar("Q"))
+            tensor_type = scalar("I")
+            offset = scalar("Q")
+            if tensor_type not in TENSOR_BLOCKS:
+                raise ValueError(f"Unsupported GGML tensor layout {tensor_type}")
+            elements, block_bytes = TENSOR_BLOCKS[tensor_type]
+            if shape[0] % elements:
+                raise ValueError("Partial quantization block in tensor row")
+            tensor_bytes = prod(shape) // elements * block_bytes
+            end_of_weights = max(end_of_weights, offset + tensor_bytes)
         align = int(meta.get("general.alignment", 32))
         if align <= 0 or align & (align - 1):
             raise ValueError("Invalid GGUF alignment")
         data_start = (f.tell() + align - 1) // align * align
-        if offsets and data_start + max(offsets) >= size:
+        if nt and data_start + end_of_weights > size:
             raise ValueError("Truncated tensor data")
     arch = meta.get("general.architecture")
     experts = meta.get(f"{arch}.expert_count")

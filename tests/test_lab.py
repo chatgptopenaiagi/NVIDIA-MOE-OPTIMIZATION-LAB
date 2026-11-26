@@ -60,6 +60,30 @@ def fixture():
 
 
 class ProtocolTests(unittest.TestCase):
+    def test_truncated_and_quantized_payload_bounds(self):
+        descriptor = struct.pack("<IQIQ", 1, 1, 0, 0)
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "weights.gguf"
+            path.write_bytes(fixture()[:-1])
+            with self.assertRaisesRegex(ValueError, "Truncated tensor data"):
+                inspect(path)
+            # One Q4_K block has 256 elements occupying 144 bytes.
+            header = fixture()[:-4].replace(descriptor, struct.pack("<IQIQ", 1, 256, 12, 0))
+            path.write_bytes(header + bytes(144))
+            self.assertEqual(inspect(path)["tensors"], 1)
+            path.write_bytes(header + bytes(143))
+            with self.assertRaisesRegex(ValueError, "Truncated tensor data"):
+                inspect(path)
+
+    def test_trial_path_for_new_and_reused_measurements(self):
+        from engine import trial_result_path
+        with tempfile.TemporaryDirectory() as tmp:
+            folder = Path(tmp) / "lab passed checks" / "trial"
+            folder.mkdir(parents=True)
+            result = folder / "result.json"
+            self.assertEqual(trial_result_path(f"{folder} passed "), result)
+            self.assertEqual(trial_result_path(str(result)), result)
+
     def test_metadata_and_damage(self):
         with tempfile.TemporaryDirectory() as tmp:
             path = Path(tmp) / "small.gguf"

@@ -4,7 +4,7 @@ title: "NVIDIA MoE Optimization Lab"
 type: software
 authors:
   - name: "chatgptopenaiagi"
-version: "0.1.0-alpha.1"
+version: "0.1.0-alpha.2"
 date-released: "2026-11-26"
 repository-code: "https://github.com/chatgptopenaiagi/NVIDIA-MOE-OPTIMIZATION-LAB"
 url: "https://chatgptopenaiagi.github.io/NVIDIA-MOE-OPTIMIZATION-LAB/"
