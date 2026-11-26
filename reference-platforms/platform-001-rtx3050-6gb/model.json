@@ -1,0 +1,11 @@
+{
+  "name": "Qwen3-Coder-30B-A3B-Instruct",
+  "architecture": "qwen3moe",
+  "quant": "Q4_K_M",
+  "bytes": 18556689568,
+  "sha256": "fadc3e5f8d42bf7e894a785b05082e47daee4df26680389817e2093056f088ad",
+  "blocks": 48,
+  "experts": 128,
+  "active_experts": 8,
+  "tensors": 579
+}

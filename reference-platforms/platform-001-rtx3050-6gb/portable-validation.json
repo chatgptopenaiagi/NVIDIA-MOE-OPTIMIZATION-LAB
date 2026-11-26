@@ -1,0 +1,622 @@
+{
+  "provenance": "physical",
+  "platform": "platform-001-rtx3050-6gb",
+  "purpose": "portable source release integration",
+  "protocol": 3,
+  "hardware_probe": "Windows CUDA",
+  "model_sha256": "fadc3e5f8d42bf7e894a785b05082e47daee4df26680389817e2093056f088ad",
+  "context": 1024,
+  "workload": "96/24/3",
+  "objective": "decode",
+  "selected": "cache-hybrid",
+  "original_tg": 19.19735043177345,
+  "selected_tg": 23.885953916725256,
+  "repeated_baseline_new_trials": 0,
+  "entry_points": [
+    "INSTALL.ps1",
+    "DISCOVER.ps1",
+    "BENCHMARK.ps1",
+    "OPTIMIZE.ps1",
+    "START-OPTIMIZED-AI.ps1",
+    "scripts/Restore-Baseline.ps1"
+  ],
+  "foreground_launch_tests": [
+    {
+      "profile": "selected",
+      "passed": true,
+      "checks": 4,
+      "source_sha256": "ff21a3e7681ed58e275c1c0087e36a217764da79d0873ceeb884bbf4b23af9cb"
+    },
+    {
+      "profile": "baseline",
+      "passed": true,
+      "checks": 4,
+      "source_sha256": "6278c0ebbb7905dd263f87f596e62d1ecf183b15ed0c8d79b5f6cac3dae9eeeb"
+    }
+  ],
+  "trial_groups": [
+    {
+      "stage": "screening",
+      "name": "cache-hybrid",
+      "options": [
+        "-c",
+        "1024",
+        "-np",
+        "1",
+        "-ngl",
+        "auto",
+        "-cmoe",
+        "--flash-attn",
+        "on",
+        "--moe-cache-mib",
+        "2048",
+        "--moe-cache-cpu-share",
+        "0.9",
+        "-t",
+        "6",
+        "-lv",
+        "4"
+      ],
+      "workloads": [
+        [
+          96,
+          24,
+          3
+        ]
+      ],
+      "status": "passed",
+      "sha256": "cf57c12310777f4da1403dfdbd3c23c6c97428c34c2a72f97b2206cbef1866bd",
+      "engine_sha256": "b21c83dcbc931ac0b42079c24aefd0376c5ed4ea3712ac69e374e9f569113c59",
+      "source": "5a09582d8",
+      "prompt": {
+        "count": 3,
+        "median": 53.47986817212495,
+        "minimum": 27.102068932418454,
+        "maximum": 54.623758945351774,
+        "cv_pct": 34.54725181292947
+      },
+      "decode": {
+        "count": 3,
+        "median": 24.260630902980683,
+        "minimum": 17.679537626283782,
+        "maximum": 24.396763504138963,
+        "cv_pct": 17.36361935267471
+      },
+      "cache": {
+        "accepted": true,
+        "allocated_mib": [
+          2043.46
+        ],
+        "hits": 17042,
+        "misses": 24329,
+        "cpu_misses": 20991,
+        "uploaded_mib": 9130.33
+      }
+    },
+    {
+      "stage": "screening",
+      "name": "refine-cache-hybrid",
+      "options": [
+        "-c",
+        "1024",
+        "-np",
+        "1",
+        "-ngl",
+        "auto",
+        "-cmoe",
+        "--flash-attn",
+        "on",
+        "--moe-cache-mib",
+        "2048",
+        "--moe-cache-cpu-share",
+        "0.98",
+        "-t",
+        "6",
+        "-lv",
+        "4"
+      ],
+      "workloads": [
+        [
+          96,
+          24,
+          3
+        ]
+      ],
+      "status": "passed",
+      "sha256": "59fbb4b79876edd4ef93d0e5a8a860716c015c65973271922bc9ecb296dda1be",
+      "engine_sha256": "b21c83dcbc931ac0b42079c24aefd0376c5ed4ea3712ac69e374e9f569113c59",
+      "source": "5a09582d8",
+      "prompt": {
+        "count": 3,
+        "median": 53.77633079613617,
+        "minimum": 27.10325493152193,
+        "maximum": 54.711952965957764,
+        "cv_pct": 34.68530574624239
+      },
+      "decode": {
+        "count": 3,
+        "median": 22.944794823654288,
+        "minimum": 18.78750353286751,
+        "maximum": 23.94274560832791,
+        "cv_pct": 12.48973133104248
+      },
+      "cache": {
+        "accepted": true,
+        "allocated_mib": [
+          2043.46
+        ],
+        "hits": 12156,
+        "misses": 29192,
+        "cpu_misses": 27617,
+        "uploaded_mib": 4302.28
+      }
+    },
+    {
+      "stage": "screening",
+      "name": "mixed-experts",
+      "options": [
+        "-c",
+        "1024",
+        "-np",
+        "1",
+        "-ngl",
+        "all",
+        "-ncmoe",
+        "43",
+        "-t",
+        "6",
+        "--flash-attn",
+        "on"
+      ],
+      "workloads": [
+        [
+          96,
+          24,
+          3
+        ]
+      ],
+      "status": "passed",
+      "sha256": "47a551166f86b523e2f40fe0fa7bdc519049367f505d7a44eef83de9bd6d6da9",
+      "engine_sha256": "b21c83dcbc931ac0b42079c24aefd0376c5ed4ea3712ac69e374e9f569113c59",
+      "source": "5a09582d8",
+      "prompt": {
+        "count": 3,
+        "median": 54.24534832011763,
+        "minimum": 30.531573781774306,
+        "maximum": 55.58862564071681,
+        "cv_pct": 30.124777075215174
+      },
+      "decode": {
+        "count": 3,
+        "median": 20.165850972607764,
+        "minimum": 18.276015510774904,
+        "maximum": 21.32676592576245,
+        "cv_pct": 7.728905233283378
+      },
+      "cache": null
+    },
+    {
+      "stage": "screening",
+      "name": "updated-original",
+      "options": [
+        "-c",
+        "1024",
+        "-np",
+        "1",
+        "-ngl",
+        "auto",
+        "-cmoe",
+        "--flash-attn",
+        "on"
+      ],
+      "workloads": [
+        [
+          96,
+          24,
+          3
+        ]
+      ],
+      "status": "passed",
+      "sha256": "03604f220eac4a786a7c593ee18788abde26abc012d6ac6951ad06befb9a56a9",
+      "engine_sha256": "b21c83dcbc931ac0b42079c24aefd0376c5ed4ea3712ac69e374e9f569113c59",
+      "source": "5a09582d8",
+      "prompt": {
+        "count": 3,
+        "median": 49.93339613151417,
+        "minimum": 27.824949762922728,
+        "maximum": 50.80311253736146,
+        "cv_pct": 30.388529283701175
+      },
+      "decode": {
+        "count": 3,
+        "median": 20.106670256727213,
+        "minimum": 17.749036343081155,
+        "maximum": 20.680905320117937,
+        "cv_pct": 7.962746584258874
+      },
+      "cache": null
+    },
+    {
+      "stage": "screening",
+      "name": "compact",
+      "options": [
+        "-c",
+        "1024",
+        "-np",
+        "1",
+        "-ngl",
+        "auto",
+        "-cmoe",
+        "--flash-attn",
+        "on",
+        "-t",
+        "4",
+        "-b",
+        "256",
+        "-ub",
+        "128"
+      ],
+      "workloads": [
+        [
+          96,
+          24,
+          3
+        ]
+      ],
+      "status": "passed",
+      "sha256": "6a1dc077b878db30fc242f7fb776df7bf6e7a4aac235cd005fafa2a297369dde",
+      "engine_sha256": "b21c83dcbc931ac0b42079c24aefd0376c5ed4ea3712ac69e374e9f569113c59",
+      "source": "5a09582d8",
+      "prompt": {
+        "count": 3,
+        "median": 49.393133325444154,
+        "minimum": 27.933310385342928,
+        "maximum": 50.15432905001431,
+        "cv_pct": 29.687571910190012
+      },
+      "decode": {
+        "count": 3,
+        "median": 18.635402403156675,
+        "minimum": 18.4545960770343,
+        "maximum": 18.877370956754405,
+        "cv_pct": 1.1370384994041025
+      },
+      "cache": null
+    },
+    {
+      "stage": "screening",
+      "name": "host-pinned",
+      "options": [
+        "-c",
+        "1024",
+        "-np",
+        "1",
+        "-ngl",
+        "auto",
+        "-cmoe",
+        "--flash-attn",
+        "on",
+        "-lm",
+        "none",
+        "-t",
+        "6"
+      ],
+      "workloads": [
+        [
+          96,
+          24,
+          3
+        ]
+      ],
+      "status": "passed",
+      "sha256": "ee9a0e03d01a32b4910e1992e5841cf62bd537af7fdd7c3711adb60d6818cb35",
+      "engine_sha256": "b21c83dcbc931ac0b42079c24aefd0376c5ed4ea3712ac69e374e9f569113c59",
+      "source": "5a09582d8",
+      "prompt": {
+        "count": 3,
+        "median": 53.364017643478334,
+        "minimum": 50.08038945849536,
+        "maximum": 53.41030351517688,
+        "cv_pct": 3.6517337355911366
+      },
+      "decode": {
+        "count": 3,
+        "median": 18.01903436778259,
+        "minimum": 17.59796904134681,
+        "maximum": 18.515700911858016,
+        "cv_pct": 2.5458803860663823
+      },
+      "cache": null
+    },
+    {
+      "stage": "screening",
+      "name": "cache-pinned",
+      "options": [
+        "-c",
+        "1024",
+        "-np",
+        "1",
+        "-ngl",
+        "auto",
+        "-cmoe",
+        "--flash-attn",
+        "on",
+        "--moe-cache-mib",
+        "2048",
+        "--moe-cache-cpu-share",
+        "0",
+        "-t",
+        "6",
+        "-lv",
+        "4",
+        "-lm",
+        "none"
+      ],
+      "workloads": [
+        [
+          96,
+          24,
+          3
+        ]
+      ],
+      "status": "passed",
+      "sha256": "5a6d92d702184aab5230ec66beb386ee4c572ce099af7b8552a06f92ea3a6517",
+      "engine_sha256": "b21c83dcbc931ac0b42079c24aefd0376c5ed4ea3712ac69e374e9f569113c59",
+      "source": "5a09582d8",
+      "prompt": {
+        "count": 3,
+        "median": 57.752871851791696,
+        "minimum": 52.80960870830447,
+        "maximum": 57.891239246400794,
+        "cv_pct": 5.155299126837658
+      },
+      "decode": {
+        "count": 3,
+        "median": 9.675630788025439,
+        "minimum": 8.473186968238442,
+        "maximum": 9.868224873675995,
+        "cv_pct": 8.09492925814503
+      },
+      "cache": {
+        "accepted": true,
+        "allocated_mib": [
+          2043.46
+        ],
+        "hits": 18471,
+        "misses": 22891,
+        "cpu_misses": 0,
+        "uploaded_mib": 62728.100000000006
+      }
+    },
+    {
+      "stage": "screening",
+      "name": "cache-small",
+      "options": [
+        "-c",
+        "1024",
+        "-np",
+        "1",
+        "-ngl",
+        "auto",
+        "-cmoe",
+        "--flash-attn",
+        "on",
+        "--moe-cache-mib",
+        "512",
+        "--moe-cache-cpu-share",
+        "0",
+        "-t",
+        "6",
+        "-lv",
+        "4"
+      ],
+      "workloads": [
+        [
+          96,
+          24,
+          3
+        ]
+      ],
+      "status": "passed",
+      "sha256": "813b8d6e1296ee751fabec85587793e625e5eeb63270a35a5fa57a970e7be5dd",
+      "engine_sha256": "b21c83dcbc931ac0b42079c24aefd0376c5ed4ea3712ac69e374e9f569113c59",
+      "source": "5a09582d8",
+      "prompt": {
+        "count": 3,
+        "median": 50.36919042544652,
+        "minimum": 26.89130618077064,
+        "maximum": 50.9618518687605,
+        "cv_pct": 32.12212519782762
+      },
+      "decode": {
+        "count": 3,
+        "median": 5.64700290231397,
+        "minimum": 5.4092217352877405,
+        "maximum": 5.903690782131222,
+        "cv_pct": 4.3743395000251715
+      },
+      "cache": {
+        "accepted": true,
+        "allocated_mib": [
+          506.78
+        ],
+        "hits": 5340,
+        "misses": 30532,
+        "cpu_misses": 0,
+        "uploaded_mib": 83277.11
+      }
+    },
+    {
+      "stage": "finalist",
+      "name": "cache-hybrid",
+      "options": [
+        "-c",
+        "1024",
+        "-np",
+        "1",
+        "-ngl",
+        "auto",
+        "-cmoe",
+        "--flash-attn",
+        "on",
+        "--moe-cache-mib",
+        "2048",
+        "--moe-cache-cpu-share",
+        "0.9",
+        "-t",
+        "6",
+        "-lv",
+        "4"
+      ],
+      "workloads": [
+        [
+          96,
+          24,
+          3
+        ],
+        [
+          96,
+          256,
+          3
+        ]
+      ],
+      "status": "passed",
+      "sha256": "5569797a2f9b44ceb4b8ab51a5b18a35fd90a7d7e72ef55038de5f65a02092d0",
+      "engine_sha256": "b21c83dcbc931ac0b42079c24aefd0376c5ed4ea3712ac69e374e9f569113c59",
+      "source": "5a09582d8",
+      "prompt": {
+        "count": 3,
+        "median": 54.139714300215985,
+        "minimum": 28.787255881821117,
+        "maximum": 55.13397843916856,
+        "cv_pct": 32.447724776264344
+      },
+      "decode": {
+        "count": 3,
+        "median": 23.885953916725256,
+        "minimum": 19.10211742819057,
+        "maximum": 25.036057365227094,
+        "cv_pct": 13.878644079349852
+      },
+      "cache": {
+        "accepted": true,
+        "allocated_mib": [
+          2043.46
+        ],
+        "hits": 173851,
+        "misses": 161305,
+        "cpu_misses": 144210,
+        "uploaded_mib": 46823.340000000004
+      }
+    },
+    {
+      "stage": "finalist",
+      "name": "refine-cache-hybrid",
+      "options": [
+        "-c",
+        "1024",
+        "-np",
+        "1",
+        "-ngl",
+        "auto",
+        "-cmoe",
+        "--flash-attn",
+        "on",
+        "--moe-cache-mib",
+        "2048",
+        "--moe-cache-cpu-share",
+        "0.98",
+        "-t",
+        "6",
+        "-lv",
+        "4"
+      ],
+      "workloads": [
+        [
+          96,
+          24,
+          3
+        ],
+        [
+          96,
+          256,
+          3
+        ]
+      ],
+      "status": "passed",
+      "sha256": "671723af5093ea978d16f370a716f647b565778a426ef9993293869ad8e8bec2",
+      "engine_sha256": "b21c83dcbc931ac0b42079c24aefd0376c5ed4ea3712ac69e374e9f569113c59",
+      "source": "5a09582d8",
+      "prompt": {
+        "count": 3,
+        "median": 54.304939203923524,
+        "minimum": 28.99189736868332,
+        "maximum": 54.64403113571357,
+        "cv_pct": 31.99926765455806
+      },
+      "decode": {
+        "count": 3,
+        "median": 23.01671013155551,
+        "minimum": 18.962206673212748,
+        "maximum": 23.53889956667956,
+        "cv_pct": 11.471327411456555
+      },
+      "cache": {
+        "accepted": true,
+        "allocated_mib": [
+          2043.46
+        ],
+        "hits": 171900,
+        "misses": 163248,
+        "cpu_misses": 158842,
+        "uploaded_mib": 12051.42
+      }
+    },
+    {
+      "stage": "finalist",
+      "name": "original",
+      "options": [
+        "-c",
+        "1024",
+        "-np",
+        "1",
+        "-ngl",
+        "auto",
+        "-cmoe",
+        "--flash-attn",
+        "on"
+      ],
+      "workloads": [
+        [
+          96,
+          24,
+          3
+        ],
+        [
+          96,
+          256,
+          3
+        ]
+      ],
+      "status": "passed",
+      "sha256": "ce7f164145e062765c4deb281c74438f01d458edfbcc90b06c1242b214c1be76",
+      "engine_sha256": "20a83f9ed723c6307749863842657da86918e8b612a3eaa44fe635d147341550",
+      "source": "ca3d5a3e1",
+      "prompt": {
+        "count": 3,
+        "median": 47.89852697061276,
+        "minimum": 25.463204873233025,
+        "maximum": 48.2476067176751,
+        "cv_pct": 32.20552845613464
+      },
+      "decode": {
+        "count": 3,
+        "median": 19.19735043177345,
+        "minimum": 16.727430877528295,
+        "maximum": 20.014863211463123,
+        "cv_pct": 9.178811625354912
+      },
+      "cache": null
+    }
+  ]
+}

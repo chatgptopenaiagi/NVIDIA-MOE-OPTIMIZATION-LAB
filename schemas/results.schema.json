@@ -1,0 +1,184 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Public physical reference platform results",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "platform",
+    "protocol",
+    "provenance",
+    "trials",
+    "groups",
+    "comparison",
+    "contexts",
+    "max_context",
+    "selected",
+    "launcher_checks"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": 1
+    },
+    "platform": {
+      "type": "string",
+      "pattern": "^[a-z0-9-]+$"
+    },
+    "protocol": {
+      "type": "string"
+    },
+    "provenance": {
+      "enum": [
+        "physical",
+        "synthetic-fixture"
+      ]
+    },
+    "max_context": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "selected": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "string"
+      }
+    },
+    "comparison": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/group"
+      }
+    },
+    "contexts": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/group"
+      }
+    },
+    "groups": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/group"
+      }
+    },
+    "trials": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/trial"
+      }
+    },
+    "launcher_checks": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "profile",
+          "status",
+          "cases"
+        ]
+      }
+    }
+  },
+  "$defs": {
+    "id": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "group": {
+      "type": "object",
+      "required": [
+        "trial_id",
+        "name",
+        "stage",
+        "status",
+        "context",
+        "prompt",
+        "generation",
+        "repeats",
+        "pp",
+        "tg",
+        "ttft_s",
+        "pp_min",
+        "pp_max",
+        "tg_min",
+        "tg_max"
+      ],
+      "properties": {
+        "trial_id": {
+          "$ref": "#/$defs/id"
+        },
+        "tg": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "pp": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "repeats": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "prompt": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "generation": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "context": {
+          "type": "integer",
+          "minimum": 1
+        }
+      }
+    },
+    "trial": {
+      "type": "object",
+      "required": [
+        "id",
+        "name",
+        "stage",
+        "status",
+        "engine",
+        "exe_sha256",
+        "options",
+        "cache",
+        "reason"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "status": {
+          "enum": [
+            "passed",
+            "failed"
+          ]
+        },
+        "stage": {
+          "enum": [
+            "baseline",
+            "intermediate",
+            "optimized"
+          ]
+        },
+        "options": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "exe_sha256": {
+          "$ref": "#/$defs/id"
+        },
+        "cache": {
+          "type": [
+            "object",
+            "null"
+          ]
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "cpu": "AMD Ryzen 5 5600G with Radeon Graphics",
+  "cores": 6,
+  "threads": 12,
+  "isa": {
+    "Bmi2": true,
+    "Avx512F": false,
+    "Fma": true,
+    "Avx2": true,
+    "Sse42": true,
+    "Avx": true
+  },
+  "ram_gib": 64.0,
+  "dimm_count": 4,
+  "ram_mt_s": 2667,
+  "gpu": "NVIDIA GeForce RTX 3050",
+  "architecture": "Ampere",
+  "compute_capability": "8.6",
+  "vram_mib": 6144,
+  "pcie_gen_load": 3,
+  "pcie_width_load": 8,
+  "platform": "platform-001-rtx3050-6gb"
+}

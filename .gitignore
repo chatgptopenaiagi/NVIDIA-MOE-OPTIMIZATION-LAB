@@ -1,0 +1,14 @@
+.lab/
+.venv/
+configs/local.json
+__pycache__/
+*.py[cod]
+*.gguf
+*.dll
+*.exe
+*.zip
+*.log
+.env*
+runtime/
+build/
+node_modules/

@@ -1,0 +1,8 @@
+{
+  "model": "models/my-model.gguf",
+  "server": "engines/original/llama-server.exe",
+  "candidateServer": "engines/candidate/llama-server.exe",
+  "testPort": 18891,
+  "context": 4096,
+  "objective": "decode"
+}

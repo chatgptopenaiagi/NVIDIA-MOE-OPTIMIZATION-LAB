@@ -1,0 +1,22 @@
+{
+  "model": null,
+  "server": null,
+  "candidateServer": null,
+  "searchRoots": [],
+  "baselineArgs": null,
+  "port": 8080,
+  "testPort": 18891,
+  "context": 4096,
+  "promptTokens": 384,
+  "generatedTokens": 128,
+  "repetitions": 3,
+  "maxCandidates": 8,
+  "finalists": 2,
+  "desktopReserveMiB": 768,
+  "minimumHostFreeMiB": 3072,
+  "cacheLimitMiB": null,
+  "maxTrialSeconds": 1200,
+  "objective": "decode",
+  "runtimeTag": "b12758",
+  "cudaRuntime": "13.5"
+}

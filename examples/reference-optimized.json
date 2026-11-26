@@ -1,0 +1,30 @@
+{
+  "model": "models/reference.gguf",
+  "server": "engines/optimized/llama-server.exe",
+  "baselineArgs": [
+    "-ngl",
+    "auto",
+    "-cmoe",
+    "--flash-attn",
+    "on",
+    "--moe-cache-mib",
+    "2048",
+    "--moe-cache-cpu-share",
+    "0.98",
+    "-lv",
+    "4",
+    "--jinja",
+    "--alias",
+    "qwen3-coder-local",
+    "-b",
+    "2048",
+    "-ub",
+    "1024",
+    "-t",
+    "5"
+  ],
+  "context": 4096,
+  "promptTokens": 384,
+  "generatedTokens": 128,
+  "repetitions": 3
+}
