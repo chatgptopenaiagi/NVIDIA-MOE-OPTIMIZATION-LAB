@@ -155,7 +155,7 @@ def build():
     body += "<section><h2>Coverage</h2><p>One physical Windows NVIDIA platform and one primary MoE checkpoint. Driver-only acceleration, whole-system energy, larger MoE checkpoints and other accelerator backends remain unverified.</p></section>"
     body += '<script>document.getElementById("filter").addEventListener("input",e=>{for(const r of document.querySelectorAll("#runs tbody tr"))r.hidden=!r.textContent.toLowerCase().includes(e.target.value.toLowerCase())})</script>'
     (ROOT / "docs/dashboard.html").write_text(
-        page("Reference Platform 001", head, body), encoding="utf8"
+        page("Reference Platform 001", head, body), encoding="utf8", newline="\n"
     )
 
 
