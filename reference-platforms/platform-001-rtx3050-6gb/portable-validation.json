@@ -618,5 +618,34 @@
       },
       "cache": null
     }
+  ],
+  "rejected_attempts": [
+    {
+      "stage": "intermediate",
+      "name": "fit-layers",
+      "sha256": "a433de62855d2518f53b944e893b54441d12252700da5d0a6c3bda43ebc96537",
+      "options": [
+        "-c",
+        "1024",
+        "-np",
+        "1",
+        "-ngl",
+        "auto",
+        "--fit-target",
+        "600",
+        "--flash-attn",
+        "on"
+      ],
+      "workloads": [
+        [
+          96,
+          24,
+          3
+        ]
+      ],
+      "status": "failed",
+      "reason": "Desktop resource reserve reached",
+      "gpu_reserve_mib": 600
+    }
   ]
 }
